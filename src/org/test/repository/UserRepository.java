@@ -15,12 +15,13 @@ public class UserRepository {
     }
 
 
-    public void add(User user) throws UserAlredyExistException {
+    public int add(User user) throws UserAlredyExistException {
         if(allUser.contains(user)){
             throw new UserAlredyExistException();
         }
         user.setUserId(nextIndex);
         allUser.add(user);
         nextIndex++;
+        return user.getUserId();
     }
 }

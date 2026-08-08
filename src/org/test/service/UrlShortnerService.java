@@ -18,14 +18,13 @@ public class UrlShortnerService {
         DAO = new UrlShortnerDAO();
     }
 
-    public boolean addUser(User user) {
+    public int addUser(User user) {
         try{
-            DAO.addUser(user);
+            return DAO.addUser(user);
         }catch (UserAlredyExistException ex){
             System.out.println("User Already Exist Exception");
-            return false;
+            return -1;
         }
-        return true;
     }
 
     public Map<String, String> getAllUrlWithUrlId(int userId) {

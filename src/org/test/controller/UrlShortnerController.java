@@ -16,7 +16,7 @@ public class UrlShortnerController {
         validator = new UrlValidator();
     }
 
-    public boolean creteUser(String name, String address, String age){
+    public int creteUser(String name, String address, String age){
         User user = new User(name, address , age);
         return service.addUser(user);
     }

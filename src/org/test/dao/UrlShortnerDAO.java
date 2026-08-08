@@ -19,8 +19,8 @@ public class UrlShortnerDAO {
         userMappingRepository = new UserMappingRepository();
     }
 
-    public void addUser(User user) throws UserAlredyExistException {
-        userRepository.add(user);
+    public int addUser(User user) throws UserAlredyExistException {
+        return userRepository.add(user);
     }
 
     public Map<String, String> getAllMapping(int userId) throws UserNotExistException {
