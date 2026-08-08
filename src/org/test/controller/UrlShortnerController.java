@@ -27,9 +27,13 @@ public class UrlShortnerController {
 
     public boolean addUrl(int userId,String urlCode , String longUrl){
         boolean isInvalidUrl  = validator.validate(longUrl);
-        if(isInvalidUrl){
+        if(!isInvalidUrl){
             return  false;
         }
         return service.createUrlMapping(userId , urlCode , longUrl );
+    }
+
+    public String getLongUrl(String urlCode){
+        return service.getLongUrl(urlCode);
     }
 }

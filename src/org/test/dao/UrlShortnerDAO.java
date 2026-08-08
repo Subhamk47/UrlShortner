@@ -31,4 +31,8 @@ public class UrlShortnerDAO {
         userMappingRepository.addMapping(mapping);
         return true;
     }
+
+    public String findByShortUrl(String urlCode) {
+        return userMappingRepository.findByShortUrl(urlCode);
+    }
 }

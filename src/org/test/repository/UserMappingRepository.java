@@ -35,4 +35,11 @@ public class UserMappingRepository {
         if(result.isEmpty()) throw new UserNotExistException();
         return result;
     }
+
+    public String findByShortUrl(String urlCode) {
+        if(!userMapping.containsKey(urlCode)){
+            return "";
+        }
+        return userMapping.get(urlCode).getLongUrl();
+    }
 }

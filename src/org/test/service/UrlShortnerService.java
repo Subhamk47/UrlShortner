@@ -46,4 +46,8 @@ public class UrlShortnerService {
             return false;
         }
     }
+
+    public String getLongUrl(String urlCode) {
+        return DAO.findByShortUrl(urlCode);
+    }
 }
